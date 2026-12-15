@@ -3,221 +3,823 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MyKidsBD</title>
+  <title>MyKidsBD — Winter & Kids Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #e11d48;
+      --sale-bg: #ffe4e6;
+      --sale-text: #be123c;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
 
-  <!-- আপনার নতুন ফন্ট বা এক্সটার্নাল CSS লিংক এখানে যুক্ত করুন -->
-  <link rel="stylesheet" href="style.css" />
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Announcement Bar */
+    .announcement-bar {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 16px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .brand-logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+
+    .brand-logo span {
+      color: var(--accent);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .desktop-nav a {
+      color: #334155;
+      transition: color 0.2s;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .cart-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Search Bar Dropdown */
+    .search-bar {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 12px 20px;
+    }
+
+    .search-bar.active {
+      display: block;
+    }
+
+    .search-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-inner input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-inner input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Hero Banner */
+    .hero {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #334155 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 56px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      background: rgba(225, 29, 72, 0.2);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      color: #fda4af;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #cbd5e1;
+      max-width: 540px;
+      margin-bottom: 26px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #be123c;
+      transform: translateY(-1px);
+    }
+
+    /* Products Section */
+    .collection-section {
+      max-width: 1200px;
+      margin: 44px auto;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .placeholder-art {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+    }
+
+    .placeholder-art svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 8px;
+      color: #94a3b8;
+    }
+
+    .placeholder-art span {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .sale-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--sale-bg);
+      color: var(--sale-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      margin-top: auto;
+    }
+
+    .price-sale {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .price-regular {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .choose-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .choose-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Drawers & Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 50;
+      display: none;
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 320px;
+      max-width: 88vw;
+      background: #ffffff;
+      z-index: 60;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .drawer-left {
+      left: 0;
+      transform: translateX(-100%);
+    }
+
+    .drawer-left.active {
+      transform: translateX(0);
+    }
+
+    .drawer-right {
+      right: 0;
+      transform: translateX(100%);
+    }
+
+    .drawer-right.active {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .mobile-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 420px;
+      max-width: 92vw;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px;
+      z-index: 70;
+      display: none;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal.active {
+      display: block;
+    }
+
+    .size-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .size-pill {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .size-pill.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 36px 20px;
+      margin-top: 60px;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none;
+      }
+      .hero-card {
+        padding: 36px 24px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ১. টপ অ্যানাউন্সমেন্ট বার -->
-  <div class="announcement-bar" id="announcementBar">
-    <p>Uplevel your office with new decor</p>
+  <!-- Top Announcement -->
+  <div class="announcement-bar">
+    Uplevel your office with new decor
   </div>
 
-  <!-- ২. হেডার ও নেভিগেশন -->
+  <!-- Header -->
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="header-inner">
       <div class="header-left">
-        <button class="icon-btn mobile-only" id="openMenuBtn" aria-label="Menu">☰</button>
-        <button class="icon-btn" id="openSearchBtn" aria-label="Search">🔍</button>
+        <button class="icon-btn" onclick="openMenu()" aria-label="Menu">☰</button>
+        <button class="icon-btn" onclick="toggleSearch()" aria-label="Search">🔍</button>
+        <a href="#" class="brand-logo">MyKids<span>BD</span></a>
       </div>
 
-      <a href="#" class="site-logo">MyKidsBD</a>
-
-      <nav class="main-nav">
-        <!-- আপনার নতুন পেজ লিংকগুলো href-এ বসান -->
+      <nav class="desktop-nav">
         <a href="#">Home</a>
-        <a href="#">Catalog</a>
-        <a href="#">Contact</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#contact">Contact</a>
       </nav>
 
-      <div class="header-right">
-        <a href="#" class="icon-btn" aria-label="Account">👤</a>
-        <button class="icon-btn cart-trigger" id="openCartBtn" aria-label="Cart">
-          🛒 <span class="cart-count" id="cartCount">0</span>
+      <div class="header-actions">
+        <a href="#account" class="icon-btn" title="Account / Login">👤</a>
+        <button class="cart-btn" onclick="openCart()">
+          🛒 Cart <span class="cart-count" id="cartCount">0</span>
         </button>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar" id="searchBar">
+      <div class="search-inner">
+        <input type="text" id="searchInput" placeholder="Search winter collection, combo..." oninput="filterProducts()" />
+        <button class="icon-btn" onclick="toggleSearch()">✕</button>
       </div>
     </div>
   </header>
 
-  <!-- মোবাইল ড্রয়ার মেনু -->
-  <div class="drawer-backdrop" id="menuDrawer">
-    <div class="drawer-panel left">
-      <div class="drawer-header">
-        <strong>Menu</strong>
-        <button class="icon-btn" id="closeMenuBtn">✕</button>
-      </div>
-      <nav class="mobile-nav">
-        <a href="#">Home</a>
-        <a href="#">Catalog</a>
-        <a href="#">Contact</a>
-        <a href="#">Account / Login</a>
-      </nav>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-card">
+      <span class="hero-badge">Winter Special Offer</span>
+      <h1>New arrivals</h1>
+      <p>Winter &amp; Kids Collection — Ready for your custom links</p>
+      <a href="#catalog" class="btn-primary">Shop now →</a>
     </div>
+  </section>
+
+  <!-- Product Grid Section -->
+  <section class="collection-section" id="catalog">
+    <div class="section-header">
+      <h2>Make Your Workspace Yours</h2>
+      <span style="color: var(--muted); font-size: 14px;">4 Products Available</span>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- Product 1 -->
+      <div class="product-card" data-name="3 month to 8 years winter Collection">
+        <div class="product-media">
+          <span class="sale-badge">Sale</span>
+          <!-- ছবি বসাতে নিচের div মুছে <img src="ছবির-লিংক.jpg" alt="Product"> দিন -->
+          <div class="placeholder-art">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/></svg>
+            <span>Product Image 1</span>
+          </div>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title">3 month to 8 years winter Collection</h3>
+          <div class="price-row">
+            <span class="price-sale">Tk 450.00 BDT</span>
+            <span class="price-regular">Tk 1,050.00 BDT</span>
+          </div>
+          <button class="choose-btn" onclick="openVariantModal('3 month to 8 years winter Collection', 450)">Choose</button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card" data-name="1 month to 6 years (যেকোনো 5 সেট)">
+        <div class="product-media">
+          <span class="sale-badge">Sale</span>
+          <div class="placeholder-art">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/></svg>
+            <span>Product Image 2</span>
+          </div>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title">1 month to 6 years (যেকোনো 5 সেট)</h3>
+          <div class="price-row">
+            <span class="price-sale">Tk 650.00 BDT</span>
+            <span class="price-regular">Tk 1,200.00 BDT</span>
+          </div>
+          <button class="choose-btn" onclick="openVariantModal('1 month to 6 years (যেকোনো 5 সেট)', 650)">Choose</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" data-name="Kids Winter Combo (৩ সেট অফার)">
+        <div class="product-media">
+          <span class="sale-badge">Sale</span>
+          <div class="placeholder-art">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/></svg>
+            <span>Product Image 3</span>
+          </div>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title">Kids Winter Combo (৩ সেট অফার)</h3>
+          <div class="price-row">
+            <span class="price-sale">Tk 450.00 BDT</span>
+            <span class="price-regular">Tk 900.00 BDT</span>
+          </div>
+          <button class="choose-btn" onclick="openVariantModal('Kids Winter Combo (৩ সেট অফার)', 450)">Choose</button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card" data-name="3 month to 8 years winter Collection (Pack 2)">
+        <div class="product-media">
+          <span class="sale-badge">Sale</span>
+          <div class="placeholder-art">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/></svg>
+            <span>Product Image 4</span>
+          </div>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title">3 month to 8 years winter Collection (Pack 2)</h3>
+          <div class="price-row">
+            <span class="price-sale">Tk 850.00 BDT</span>
+            <span class="price-regular">Tk 1,800.00 BDT</span>
+          </div>
+          <button class="choose-btn" onclick="openVariantModal('3 month to 8 years winter Collection (Pack 2)', 850)">Choose</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+  <!-- Mobile Menu Drawer -->
+  <aside class="drawer drawer-left" id="menuDrawer">
+    <div class="drawer-header">
+      <strong>Menu</strong>
+      <button class="icon-btn" onclick="closeAll()">✕</button>
+    </div>
+    <div class="mobile-links">
+      <a href="#" onclick="closeAll()">Home</a>
+      <a href="#catalog" onclick="closeAll()">Catalog</a>
+      <a href="#contact" onclick="closeAll()">Contact</a>
+      <a href="#account" onclick="closeAll()">Account / Login</a>
+    </div>
+  </aside>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer drawer-right" id="cartDrawer">
+    <div class="drawer-header">
+      <strong>Your Cart</strong>
+      <button class="icon-btn" onclick="closeAll()">✕</button>
+    </div>
+    <div id="cartItems" style="flex:1; overflow-y:auto; font-size:14px; color:var(--muted);">
+      Your cart is currently empty.
+    </div>
+    <div style="border-top:1px solid var(--border); padding-top:14px; margin-top:12px;">
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:12px;">
+        <span>Total:</span>
+        <span id="cartTotal">Tk 0.00 BDT</span>
+      </div>
+      <button class="btn-primary" style="width:100%; justify-content:center;" onclick="alert('Order feature ready to connect!')">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Size / Variant Modal -->
+  <div class="modal" id="variantModal">
+    <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
+      <h3 id="modalTitle" style="font-size:17px;">Product Name</h3>
+      <button class="icon-btn" onclick="closeAll()">✕</button>
+    </div>
+    <p id="modalPrice" style="color:var(--accent); font-weight:700; margin-top:6px;">Tk 450.00 BDT</p>
+    <p style="font-size:13px; color:var(--muted); margin-top:14px;">Select Age / Size:</p>
+    <div class="size-options" id="sizeOptions">
+      <button class="size-pill selected" onclick="selectSize(this)">3-6 Months</button>
+      <button class="size-pill" onclick="selectSize(this)">1-2 Years</button>
+      <button class="size-pill" onclick="selectSize(this)">3-4 Years</button>
+      <button class="size-pill" onclick="selectSize(this)">5-8 Years</button>
+    </div>
+    <button class="btn-primary" style="width:100%; justify-content:center;" onclick="addToCart()">Add to Cart</button>
   </div>
 
-  <!-- ৩. মেইন কনটেন্ট -->
-  <main id="MainContent">
-    <!-- হিরো সেকশন (ছবি ছাড়া ক্লিন ব্যানার) -->
-    <section class="hero-section">
-      <div class="container hero-box">
-        <h1>New arrivals</h1>
-        <p>Winter &amp; Kids Collection — Ready for your custom links</p>
-        <a href="#products" class="btn btn-primary">Shop now</a>
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#fff; font-size:18px;">MyKidsBD</strong>
+        <p style="margin-top:4px;">Quality Winter &amp; Kids Wear in Bangladesh.</p>
       </div>
-    </section>
-
-    <!-- প্রোডাক্ট গ্রিড সেকশন -->
-    <section class="products-section" id="products">
-      <div class="container">
-        <h2 class="section-title">Make Your Workspace Yours</h2>
-
-        <div class="product-grid" id="productGrid">
-          <!-- কার্ড ১ -->
-          <article class="product-card" data-name="3 month to 8 years winter Collection" data-price="450">
-            <span class="badge-sale">Sale</span>
-            <h3 class="product-title">3 month to 8 years winter Collection</h3>
-            <div class="product-price">
-              <span class="sale-price">Tk 450.00 BDT</span>
-              <span class="regular-price">Tk 1,050.00 BDT</span>
-            </div>
-            <button class="btn btn-primary full-width add-to-cart-btn">Choose</button>
-          </article>
-
-          <!-- কার্ড ২ -->
-          <article class="product-card" data-name="1 month to 6 years (যেকোনো 5 সেট)" data-price="650">
-            <span class="badge-sale">Sale</span>
-            <h3 class="product-title">1 month to 6 years (যেকোনো 5 সেট)</h3>
-            <div class="product-price">
-              <span class="sale-price">Tk 650.00 BDT</span>
-              <span class="regular-price">Tk 1,200.00 BDT</span>
-            </div>
-            <button class="btn btn-primary full-width add-to-cart-btn">Choose</button>
-          </article>
-
-          <!-- কার্ড ৩ -->
-          <article class="product-card" data-name="Kids Winter Combo (৩ সেট অফার)" data-price="450">
-            <span class="badge-sale">Sale</span>
-            <h3 class="product-title">Kids Winter Combo (৩ সেট অফার)</h3>
-            <div class="product-price">
-              <span class="sale-price">Tk 450.00 BDT</span>
-              <span class="regular-price">Tk 900.00 BDT</span>
-            </div>
-            <button class="btn btn-primary full-width add-to-cart-btn">Choose</button>
-          </article>
-
-          <!-- কার্ড ৪ -->
-          <article class="product-card" data-name="3 month to 8 years winter Collection (Pack 2)" data-price="450">
-            <span class="badge-sale">Sale</span>
-            <h3 class="product-title">3 month to 8 years winter Collection (Pack 2)</h3>
-            <div class="product-price">
-              <span class="sale-price">Tk 450.00 BDT</span>
-              <span class="regular-price">Tk 1,050.00 BDT</span>
-            </div>
-            <button class="btn btn-primary full-width add-to-cart-btn">Choose</button>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ৪. ফুটার -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="newsletter-box">
-        <h3>Join our Newsletter</h3>
-        <p>Get Updates, Offers and Invites.</p>
-        <form id="newsletterForm" class="newsletter-form">
-          <input type="email" placeholder="Enter your email" required />
-          <button type="submit" class="btn btn-dark">Subscribe</button>
-        </form>
-      </div>
-
-      <div class="footer-grid">
-        <div>
-          <h4>Shop</h4>
-          <ul>
-            <li><a href="#" id="footerSearchLink">Search</a></li>
-            <li><a href="#">All Products</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Help</h4>
-          <ul>
-            <li><a href="#">Shipping &amp; Delivery</a></li>
-            <li><a href="#">Return Policy</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>About</h4>
-          <ul>
-            <li><a href="#">About MyKidsBD</a></li>
-            <li><a href="#">Contact Us</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Stay Connected</h4>
-          <ul>
-            <li><a href="#">Facebook</a></li>
-            <li><a href="#">Instagram</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 MyKidsBD</span>
-        <a href="#" id="openPrivacyBtn">Privacy policy</a>
-      </div>
+      <div>© 2026 MyKidsBD. All rights reserved.</div>
     </div>
   </footer>
 
-  <!-- ৫. কার্ট ড্রয়ার -->
-  <div class="drawer-backdrop" id="cartDrawer">
-    <div class="drawer-panel right">
-      <div class="drawer-header">
-        <strong>Your Cart</strong>
-        <button class="icon-btn" id="closeCartBtn">✕</button>
-      </div>
-      <div class="cart-body" id="cartItemsContainer">
-        <p class="empty-msg">Your cart is currently empty.</p>
-      </div>
-      <div class="cart-footer">
-        <div class="cart-total">
-          <span>Total:</span>
-          <strong id="cartTotal">Tk 0.00 BDT</strong>
-        </div>
-        <button class="btn btn-primary full-width" id="checkoutBtn">Checkout</button>
-      </div>
-    </div>
-  </div>
+  <script>
+    let cart = [];
+    let currentItem = { title: '', price: 0, size: '3-6 Months' };
 
-  <!-- ৬. সার্চ মোডাল -->
-  <div class="modal-backdrop" id="searchModal">
-    <div class="modal-box">
-      <div class="drawer-header">
-        <strong>Search Products</strong>
-        <button class="icon-btn" id="closeSearchBtn">✕</button>
-      </div>
-      <input type="text" id="searchInput" class="search-input" placeholder="প্রোডাক্টের নাম লিখুন..." />
-      <div id="searchResults" class="search-results"></div>
-    </div>
-  </div>
+    function openMenu() {
+      closeAll();
+      document.getElementById('overlay').classList.add('active');
+      document.getElementById('menuDrawer').classList.add('active');
+    }
 
-  <!-- ৭. প্রাইভেসি পলিসি পপ-আপ -->
-  <div class="modal-backdrop" id="privacyModal">
-    <div class="modal-box">
-      <div class="drawer-header">
-        <strong>Privacy Policy</strong>
-        <button class="icon-btn" id="closePrivacyBtn">✕</button>
-      </div>
-      <p style="margin-top: 12px; font-size: 14px; line-height: 1.6;">
-        এখানে আপনার নিজস্ব প্রাইভেসি পলিসি টেক্সট যুক্ত করুন।
-      </p>
-    </div>
-  </div>
+    function openCart() {
+      closeAll();
+      document.getElementById('overlay').classList.add('active');
+      document.getElementById('cartDrawer').classList.add('active');
+    }
 
-  <!-- আপনার নতুন JavaScript বা API লিংক এখানে যুক্ত করুন -->
-  <script src="script.js"></script>
+    function toggleSearch() {
+      document.getElementById('searchBar').classList.toggle('active');
+    }
+
+    function filterProducts() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('.product-card').forEach(card => {
+        const name = card.getAttribute('data-name').toLowerCase();
+        card.style.display = name.includes(query) ? 'flex' : 'none';
+      });
+    }
+
+    function openVariantModal(title, price) {
+      closeAll();
+      currentItem = { title, price, size: '3-6 Months' };
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalPrice').textContent = `Tk ${price.toFixed(2)} BDT`;
+      document.querySelectorAll('.size-pill').forEach((btn, idx) => {
+        btn.classList.toggle('selected', idx === 0);
+      });
+      document.getElementById('overlay').classList.add('active');
+      document.getElementById('variantModal').classList.add('active');
+    }
+
+    function selectSize(btn) {
+      document.querySelectorAll('.size-pill').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      currentItem.size = btn.textContent;
+    }
+
+    function addToCart() {
+      cart.push({ ...currentItem });
+      renderCart();
+      openCart();
+    }
+
+    function renderCart() {
+      document.getElementById('cartCount').textContent = cart.length;
+      const container = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        container.innerHTML = 'Your cart is currently empty.';
+        document.getElementById('cartTotal').textContent = 'Tk 0.00 BDT';
+        return;
+      }
+      let total = 0;
+      container.innerHTML = cart.map((item, index) => {
+        total += item.price;
+        return `
+          <div style="padding:10px 0; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; gap:8px;">
+            <div>
+              <div style="color:#0f172a; font-weight:600;">${item.title}</div>
+              <div style="font-size:12px;">Size: ${item.size} • Tk ${item.price}</div>
+            </div>
+            <button onclick="removeItem(${index})" style="background:none; border:none; color:#e11d48; font-weight:700;">✕</button>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cartTotal').textContent = `Tk ${total.toFixed(2)} BDT`;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function closeAll() {
+      document.getElementById('overlay').classList.remove('active');
+      document.getElementById('menuDrawer').classList.remove('active');
+      document.getElementById('cartDrawer').classList.remove('active');
+      document.getElementById('variantModal').classList.remove('active');
+    }
+  </script>
 </body>
 </html>
