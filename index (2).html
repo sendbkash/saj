@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MyKidsBD</title>
+  <meta name="description" content="MyKidsBD">
+
+  <!--
+    ============================================================
+    LINK GUIDE (porer jonno)
+    Ei file-e SOB link href="#" kora ache.
+    Link korar jaygagulo <!-- LINK: ... --> comment diye chinhito.
+    Image-gulo placeholder box; <img src=""> boshate hobe.
+    ============================================================
+  -->
+
+  <style>
+    :root {
+      --sage: #c3cca6;
+      --sage-hover: #b8c396;
+      --yellow: #fdc656;
+      --cream: #F1EDE8;
+      --teal: #adc4c2;
+      --black: #000;
+      --white: #fff;
+      --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      --font-heading: "Radio Canada Big", "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      --page: 1200px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); font-size: 14px; line-height: 1.4; color: var(--black); background: var(--white); }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: var(--page); margin: 0 auto; padding: 0 20px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Announcement */
+    .announcement { background: var(--yellow); text-align: center; padding: 15px 10px; font-size: 1rem; }
+
+    /* Header */
+    header.site { position: sticky; top: 0; z-index: 20; background: var(--white); }
+    .header-row { max-width: var(--page); margin: 0 auto; padding: 14px 20px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+    .header-left, .header-right { display: flex; align-items: center; gap: 16px; }
+    .header-right { justify-content: flex-end; }
+    .logo { font-weight: 600; font-size: 1.25rem; font-family: var(--font-body); }
+    nav.main ul { display: flex; gap: 28px; }
+    nav.main a { font-size: .875rem; padding: 6px 0; border-bottom: 1px solid transparent; }
+    nav.main a:hover, nav.main a.active { border-color: var(--black); }
+    .icon-btn { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; position: relative; }
+    .icon-btn svg { width: 22px; height: 22px; }
+    .cart-count { position: absolute; top: 0; right: 0; min-width: 16px; height: 16px; border-radius: 8px; background: var(--black); color: #fff; font-size: 10px; line-height: 16px; text-align: center; display: none; }
+    .menu-toggle { display: none; }
+
+    /* Mobile layout: logo left of center, menu icon left */
+    @media (max-width: 749px) {
+      .header-row { grid-template-columns: 1fr auto 1fr; }
+      nav.main { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .header-left .search-btn { display: none; }
+    }
+
+    /* Mobile drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.15); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; bottom: 0; width: min(95vw, 500px); background: var(--white); z-index: 50; padding: 20px 25px; transition: transform .2s ease-in-out; overflow-y: auto; }
+    .drawer.left { left: 0; transform: translateX(-100%); }
+    .drawer.right { right: 0; transform: translateX(100%); }
+    .drawer.open { transform: translateX(0); }
+    .drawer-close { position: absolute; top: 14px; right: 14px; }
+    .drawer h2 { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 400; margin: 28px 0 16px; }
+    .drawer nav a { display: block; font-size: 1.75rem; padding: 10px 0; }
+    .drawer .btn { margin-top: 16px; }
+
+    /* Search modal */
+    .search-modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.35); display: none; align-items: flex-start; justify-content: center; padding: 8vh 16px; }
+    .search-modal.open { display: flex; }
+    .search-box { background: var(--white); width: min(650px, 100%); border-radius: 14px; padding: 18px; box-shadow: 0 4px 20px rgba(0,0,0,.15); }
+    .search-box form { display: flex; gap: 10px; }
+    .search-box input { flex: 1; padding: 12px; border: 1px solid #F1EDE8; border-radius: 4px; font: inherit; }
+
+    /* Buttons */
+    .btn { display: inline-block; padding: 16px 24px; border-radius: 100px; background: var(--sage); color: #000; font-size: .95rem; transition: background .15s; }
+    .btn:hover { background: var(--sage-hover); }
+    .btn.dark { background: #000; color: #fff; }
+    .btn.dark:hover { background: #262626; }
+
+    /* Hero */
+    .hero { position: relative; background: #000; min-height: 70svh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #3a9c97, #59b1ab 50%, #adc4c2); }
+    /* LINK: hero background image -> uncomment & set URL
+    .hero-bg { background: url("") center/cover no-repeat; } */
+    .hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 40px 20px; }
+    .hero h1 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(3rem, 7.2vw, 4.5rem); line-height: 1.1; color: #000; }
+    .hero .btn { background: #000; color: #fff; }
+    .hero .btn:hover { background: #262626; }
+
+    /* Products */
+    .products { padding: 48px 0 64px; }
+    .products h3 { font-family: var(--font-heading); font-weight: 400; font-size: 2rem; text-align: center; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 989px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 749px) { .grid { grid-template-columns: repeat(2, 1fr); } .products h3 { font-size: 1.5rem; } }
+
+    .card { background: var(--cream); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; position: relative; transition: transform .2s; }
+    .card:hover { transform: translateY(-4px); }
+    .card-link { position: absolute; inset: 0; z-index: 1; }
+    .card-img { position: relative; aspect-ratio: 1 / 1; background: linear-gradient(135deg, #e6e1da, #d6d0c6); display: flex; align-items: center; justify-content: center; color: #8a847a; font-size: .8rem; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .badge { position: absolute; top: 10px; left: 10px; background: var(--yellow); color: #000; font-size: .75rem; padding: 4px 10px; border-radius: 40px; z-index: 2; }
+    .quick { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3; background: #fff; color: #000; border-radius: 100px; padding: 10px; font-size: .8rem; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .card-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; }
+    .card-title { font-size: .875rem; }
+    .price { font-size: .875rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+    .price .compare { text-decoration: line-through; opacity: .6; }
+    @media (max-width: 749px) { .card-body { padding: 14px; } }
+
+    /* Newsletter */
+    .newsletter { background: var(--cream); padding: 64px 20px; text-align: center; }
+    .newsletter h3 { font-family: var(--font-heading); font-weight: 400; font-size: 2rem; max-width: 22em; margin: 0 auto 24px; line-height: 1.2; }
+    .signup { max-width: 460px; margin: 0 auto; display: flex; background: #fff; border-radius: 100px; padding: 4px 4px 4px 20px; }
+    .signup input { flex: 1; border: 0; outline: 0; font: inherit; background: transparent; min-width: 0; }
+    .signup button { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .signup svg { width: 20px; height: 20px; }
+
+    /* Footer */
+    footer.site { background: var(--teal); }
+    .footer-grid { max-width: var(--page); margin: 0 auto; padding: 36px 20px 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    @media (max-width: 749px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    .footer-grid h4 { font-family: var(--font-heading); font-weight: 400; font-size: 1.25rem; margin-bottom: 12px; }
+    .footer-grid li { margin-bottom: 8px; }
+    .footer-grid a:hover { text-decoration: underline; }
+    .social { display: flex; gap: 12px; flex-wrap: wrap; }
+    .social a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #000; display: inline-flex; align-items: center; justify-content: center; font-size: .7rem; }
+    .utilities { max-width: var(--page); margin: 0 auto; padding: 20px; border-top: 1px solid rgba(0,0,0,.2); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .75rem; }
+    .utilities a:hover { text-decoration: underline; }
+    .utilities ul { display: flex; gap: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement -->
+  <aside class="announcement">
+    <!-- LINK: announcement bar link -->
+    <a href="#">Uplevel your office with new decor</a>
+  </aside>
+
+  <!-- Header -->
+  <header class="site">
+    <div class="header-row">
+      <div class="header-left">
+        <button class="icon-btn menu-toggle" id="menuOpen" aria-label="Menu">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M1 3.5H13M1 10.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <nav class="main" aria-label="Primary">
+          <ul>
+            <!-- LINK: Home -->
+            <li><a href="#" class="active">Home</a></li>
+            <!-- LINK: Catalog (all products) -->
+            <li><a href="#">Catalog</a></li>
+            <!-- LINK: Contact page -->
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- LINK: Logo -> Home -->
+      <a href="#" class="logo">MyKidsBD</a>
+
+      <div class="header-right">
+        <button class="icon-btn search-btn" id="searchOpen" aria-label="Search">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="4.75" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m12.5 12.5 3.25 3.25"/></svg>
+        </button>
+        <!-- LINK: Account / Login -->
+        <a href="#" class="icon-btn" aria-label="Account">
+          <svg viewBox="0 0 15 17" fill="none"><path stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" d="M10.375 3.813a3.063 3.063 0 1 1-6.125 0 3.063 3.063 0 0 1 6.125 0ZM7.313 9.5c-3.667 0-6.24 2.691-6.563 6.125h13.125C13.552 12.191 10.979 9.5 7.312 9.5Z"/></svg>
+        </a>
+        <button class="icon-btn" id="cartOpen" aria-label="Cart">
+          <svg viewBox="0 0 20 20" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.392 6.875h13.216v8.016c0 .567-.224 1.112-.624 1.513-.4.402-.941.627-1.506.627H5.522a2.13 2.13 0 0 1-1.506-.627 2.15 2.15 0 0 1-.624-1.513zM8.818 2.969h2.333c.618 0 1.211.247 1.649.686a2.35 2.35 0 0 1 .683 1.658v1.562H6.486V5.313c0-.622.246-1.218.683-1.658a2.33 2.33 0 0 1 1.65-.686"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <h1>New arrivals</h1>
+        <!-- LINK: Shop now -> all products -->
+        <a href="#" class="btn">Shop now</a>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products">
+      <div class="wrap">
+        <h3>Make Your Workspace Yours</h3>
+        <div class="grid">
+
+          <!-- ===== PRODUCT 1 ===== -->
+          <article class="card">
+            <!-- LINK: product page -->
+            <a class="card-link" href="#" aria-label="3 month too 8 years winter Collection"></a>
+            <div class="card-img">
+              <!-- IMAGE: <img src="" alt="3 month too 8 years winter Collection"> -->
+              <span>Image 1</span>
+              <span class="badge">Sale</span>
+              <span class="quick">+ Choose</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">3 month too 8 years winter Collection</p>
+              <p class="price"><span>Tk 450.00 BDT</span><span class="compare">Tk 1,050.00 BDT</span></p>
+            </div>
+          </article>
+
+          <!-- ===== PRODUCT 2 ===== -->
+          <article class="card">
+            <!-- LINK: product page -->
+            <a class="card-link" href="#" aria-label="3 month too 8 years winter Collection"></a>
+            <div class="card-img">
+              <!-- IMAGE: <img src="" alt="3 month too 8 years winter Collection"> -->
+              <span>Image 2</span>
+              <span class="badge">Sale</span>
+              <span class="quick">+ Choose</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">3 month too 8 years winter Collection</p>
+              <p class="price"><span>Tk 450.00 BDT</span><span class="compare">Tk 1,050.00 BDT</span></p>
+            </div>
+          </article>
+
+          <!-- ===== PRODUCT 3 ===== -->
+          <article class="card">
+            <!-- LINK: product page -->
+            <a class="card-link" href="#" aria-label="3 month too 8 years winter Collection"></a>
+            <div class="card-img">
+              <!-- IMAGE: <img src="" alt="3 month too 8 years winter Collection"> -->
+              <span>Image 3</span>
+              <span class="badge">Sale</span>
+              <span class="quick">+ Choose</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">3 month too 8 years winter Collection</p>
+              <p class="price"><span>Tk 450.00 BDT</span><span class="compare">Tk 1,050.00 BDT</span></p>
+            </div>
+          </article>
+
+          <!-- ===== PRODUCT 4 ===== -->
+          <article class="card">
+            <!-- LINK: product page -->
+            <a class="card-link" href="#" aria-label="3 month too 8 years winter Collection"></a>
+            <div class="card-img">
+              <!-- IMAGE: <img src="" alt="3 month too 8 years winter Collection"> -->
+              <span>Image 4</span>
+              <span class="badge">Sale</span>
+              <span class="quick">+ Choose</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">3 month too 8 years winter Collection</p>
+              <p class="price"><span>Tk 450.00 BDT</span><span class="compare">Tk 1,050.00 BDT</span></p>
+            </div>
+          </article>
+
+          <!-- ===== PRODUCT 5 ===== -->
+          <article class="card">
+            <!-- LINK: product page -->
+            <a class="card-link" href="#" aria-label="3 month too 8 years winter Collection"></a>
+            <div class="card-img">
+              <!-- IMAGE: <img src="" alt="3 month too 8 years winter Collection"> -->
+              <span>Image 5</span>
+              <span class="badge">Sale</span>
+              <span class="quick">+ Choose</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">3 month too 8 years winter Collection</p>
+              <p class="price"><span>Tk 450.00 BDT</span><span class="compare">Tk 1,050.00 BDT</span></p>
+            </div>
+          </article>
+
+          <!-- ===== PRODUCT 6 ===== -->
+          <article class="card">
+            <!-- LINK: product page -->
+            <a class="card-link" href="#" aria-label="3 month too 8 years winter Collection"></a>
+            <div class="card-img">
+              <!-- IMAGE: <img src="" alt="3 month too 8 years winter Collection"> -->
+              <span>Image 6</span>
+              <span class="badge">Sale</span>
+              <span class="quick">+ Choose</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">3 month too 8 years winter Collection</p>
+              <p class="price"><span>Tk 450.00 BDT</span><span class="compare">Tk 1,050.00 BDT</span></p>
+            </div>
+          </article>
+
+          <!-- ===== PRODUCT 7 ===== -->
+          <article class="card">
+            <!-- LINK: product page -->
+            <a class="card-link" href="#" aria-label="3 month too 8 years winter Collection"></a>
+            <div class="card-img">
+              <!-- IMAGE: <img src="" alt="3 month too 8 years winter Collection"> -->
+              <span>Image 7</span>
+              <span class="badge">Sale</span>
+              <span class="quick">+ Choose</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">3 month too 8 years winter Collection</p>
+              <p class="price"><span>Tk 450.00 BDT</span><span class="compare">Tk 1,050.00 BDT</span></p>
+            </div>
+          </article>
+
+          <!-- ===== PRODUCT 8 ===== -->
+          <article class="card">
+            <!-- LINK: product page -->
+            <a class="card-link" href="#" aria-label="3 month too 8 years winter Collection"></a>
+            <div class="card-img">
+              <!-- IMAGE: <img src="" alt="3 month too 8 years winter Collection"> -->
+              <span>Image 8</span>
+              <span class="badge">Sale</span>
+              <span class="quick">+ Choose</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">3 month too 8 years winter Collection</p>
+              <p class="price"><span>Tk 450.00 BDT</span><span class="compare">Tk 1,050.00 BDT</span></p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <h3>Join our Newsletter — Get Updates, Offers and Invites.</h3>
+    <!-- LINK: form action (newsletter signup backend) -->
+    <form class="signup" action="#" method="post" onsubmit="return false;">
+      <label for="email" class="sr-only">Email</label>
+      <input id="email" type="email" name="email" placeholder="Email address" required autocomplete="email">
+      <button type="submit" aria-label="Sign up">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 10h13m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site">
+    <div class="footer-grid">
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <!-- LINK: Search -->
+          <li><a href="#">Search</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <!-- LINK: Help pages add korte parben -->
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <!-- LINK: About pages add korte parben -->
+        </ul>
+      </div>
+      <div>
+        <h4>Stay Connected</h4>
+        <div class="social">
+          <!-- LINK: Facebook -->
+          <a href="#" aria-label="Facebook">Fb</a>
+          <!-- LINK: Instagram -->
+          <a href="#" aria-label="Instagram">Ig</a>
+          <!-- LINK: YouTube -->
+          <a href="#" aria-label="YouTube">Yt</a>
+          <!-- LINK: WhatsApp -->
+          <a href="#" aria-label="WhatsApp">Wa</a>
+        </div>
+      </div>
+    </div>
+    <div class="utilities">
+      <span>&copy; 2026 <a href="#">MyKidsBD</a></span>
+      <ul>
+        <!-- LINK: Privacy policy -->
+        <li><a href="#">Privacy policy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="drawer-backdrop" id="backdrop"></div>
+
+  <!-- Mobile menu drawer -->
+  <aside class="drawer left" id="menuDrawer" aria-label="Menu">
+    <button class="icon-btn drawer-close" data-close aria-label="Close">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <nav>
+      <!-- LINK: Home -->
+      <a href="#">Home</a>
+      <!-- LINK: Catalog -->
+      <a href="#">Catalog</a>
+      <!-- LINK: Contact -->
+      <a href="#">Contact</a>
+    </nav>
+  </aside>
+
+  <!-- Cart drawer -->
+  <aside class="drawer right" id="cartDrawer" aria-label="Cart">
+    <button class="icon-btn drawer-close" data-close aria-label="Close">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <h2>Your cart is empty</h2>
+    <p>Have an account? <!-- LINK: Log in --><a href="#" style="text-decoration:underline">Log in</a> to check out faster.</p>
+    <!-- LINK: Continue shopping -->
+    <a href="#" class="btn">Continue shopping</a>
+  </aside>
+
+  <!-- Search modal -->
+  <div class="search-modal" id="searchModal">
+    <div class="search-box">
+      <!-- LINK: search form action -->
+      <form action="#" method="get" onsubmit="return false;">
+        <input type="search" name="q" placeholder="Search" aria-label="Search">
+        <button class="btn" type="submit">Search</button>
+        <button class="icon-btn" type="button" data-close-search aria-label="Close">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var backdrop = document.getElementById('backdrop');
+      var menu = document.getElementById('menuDrawer');
+      var cart = document.getElementById('cartDrawer');
+      var search = document.getElementById('searchModal');
+
+      function closeAll() {
+        menu.classList.remove('open');
+        cart.classList.remove('open');
+        backdrop.classList.remove('open');
+        search.classList.remove('open');
+      }
+      function open(el) { closeAll(); el.classList.add('open'); backdrop.classList.add('open'); }
+
+      document.getElementById('menuOpen').addEventListener('click', function () { open(menu); });
+      document.getElementById('cartOpen').addEventListener('click', function () { open(cart); });
+      document.getElementById('searchOpen').addEventListener('click', function () { closeAll(); search.classList.add('open'); });
+      backdrop.addEventListener('click', closeAll);
+      document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeAll); });
+      document.querySelectorAll('[data-close-search]').forEach(function (b) { b.addEventListener('click', closeAll); });
+      search.addEventListener('click', function (e) { if (e.target === search) closeAll(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    })();
+  </script>
+</body>
+</html>
